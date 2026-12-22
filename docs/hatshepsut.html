@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حتشبسوت — حكايات الأولين</title>
-<meta name="description" content="الحلقة الأولى من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
+<meta name="description" content="حلقة تجريبية من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
 <link rel="canonical" href="https://hoda-rezq.github.io/hikayat-alawaleen/hatshepsut.html">
 <meta property="og:site_name" content="حكايات الأولين">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="حتشبسوت — الحلقة الأولى من حكايات الأولين">
-<meta property="og:description" content="الحلقة الأولى من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
+<meta property="og:title" content="حتشبسوت — حلقة تجريبية من حكايات الأولين">
+<meta property="og:description" content="حلقة تجريبية من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
 <meta property="og:url" content="https://hoda-rezq.github.io/hikayat-alawaleen/hatshepsut.html">
 <meta property="og:image" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
 <meta property="og:image:secure_url" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="حكايات الأولين — سلسلة قصص من مصر القديمة">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="حتشبسوت — الحلقة الأولى من حكايات الأولين">
-<meta name="twitter:description" content="الحلقة الأولى من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
+<meta name="twitter:title" content="حتشبسوت — حلقة تجريبية من حكايات الأولين">
+<meta name="twitter:description" content="حلقة تجريبية من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
 <meta name="twitter:image" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
 <meta name="twitter:image:alt" content="حكايات الأولين — سلسلة قصص من مصر القديمة">
 <meta name="theme-color" content="#123433">
@@ -45,7 +45,7 @@
 
 <div class="episode-hero">
   <div class="wrap">
-    <span class="kicker" id="epNum">الحلقة الأولى</span>
+    <span class="kicker" id="epNum">حلقة تجريبية</span>
     <h1 id="epTitle">حتشبسوت</h1>
     <div class="meta" id="epMeta">الملكة التي حكمت مصر فرعونًا · مدة الحلقة 5:55</div>
   </div>
@@ -64,12 +64,12 @@
     and put the files at media/hatshepsut.mp4 (and the poster, optional).
     Nothing else on the page has to change.
   -->
-  <div class="stage" role="img" aria-label="مكان مشغّل الحلقة الأولى: حتشبسوت">
+  <div class="stage" role="img" aria-label="مكان مشغّل حلقة حتشبسوت">
     <div class="glow"></div>
     <div class="inner">
       <span class="badge">الفيديو قيد الإضافة</span>
       <h2>حتشبسوت</h2>
-      <p>الحلقة الأولى · 5:55 — يُضاف مشغّل الفيديو هنا بمجرد رفع ملف الحلقة.</p>
+      <p>حلقة حتشبسوت · 5:55 — يُضاف مشغّل الفيديو هنا بمجرد رفع ملف الحلقة.</p>
     </div>
   </div>
 </div>
@@ -78,11 +78,11 @@
   <div class="wrap prose">
     <h2>عن الحلقة</h2>
     <p>امرأة جلست على عرش مصر، وحكمت باسم الفرعون لا باسم الملكة. هذه الحلقة تحكي كيف وصلت حتشبسوت إلى الحكم، وكيف صوّرت نفسها على جدران المعابد، وما تركت خلفها من أثر.</p>
-    <p>الحلقة الأولى من سلسلة «حكايات الأولين»: قصص مصر القديمة، واحدة واحدة.</p>
+    <p>من سلسلة «حكايات الأولين»: قصص مصر القديمة، واحدة واحدة.</p>
 
     <div class="next">
       <div>
-        <b>الحلقة التالية</b>
+        <b>الحلقة القادمة</b>
         <span style="color:var(--ink-soft); font-size:.95rem">قيد التحضير — تُضاف إلى الصفحة عند نشرها.</span>
       </div>
       <a class="btn btn-ghost" style="border-color:var(--line); color:var(--teal)" href="index.html#episodes">كل الحلقات</a>
@@ -107,8 +107,12 @@
   if (i < 0) return;
   var e = data.list[i];
   var t = document.getElementById("epTitle"); if (t) t.textContent = e.title;
-  var m = document.getElementById("epMeta"); if (m) m.textContent = e.subtitle + " · مدة الحلقة " + e.duration;
-  var n = document.getElementById("epNum"); if (n) n.textContent = e.num;
+  var m = document.getElementById("epMeta"); if (m) m.textContent = e.subtitle + (e.duration ? " · مدة الحلقة " + e.duration : "");
+  var n = document.getElementById("epNum");
+  if (n) {
+    var lbl = e.n ? ("الحلقة " + ["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة"][e.n - 1] || e.n) : (e.label || "");
+    if (lbl) n.textContent = lbl; else n.style.display = "none";
+  }
 })();
 </script>
 </body>

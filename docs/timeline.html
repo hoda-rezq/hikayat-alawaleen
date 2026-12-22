@@ -92,7 +92,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>© ٢٠٢٦ حكايات الأولين</span>
-    <span><a href="index.html">الصفحة الرئيسية</a> · <a href="hatshepsut.html">الحلقة الأولى</a></span>
+    <span><a href="index.html">الصفحة الرئيسية</a> · <a href="hatshepsut.html">حتشبسوت</a></span>
   </div>
 </footer>
 
@@ -175,7 +175,7 @@ PERIODS.forEach((p, i) => {
     b.innerHTML = r.name + (r.start ? "<small>" + Math.abs(r.start) + (r.end ? "–" + Math.abs(r.end) : "") + " ق.م</small>" : "");
     b.addEventListener("click", () => {
       setYear(r.start ? r.start : mid(p), r.name);
-      if (r.ep) whoEl.innerHTML = 'حكم في هذا العام: <b>' + r.name + '</b> — <a href="hatshepsut.html">شاهد الحلقة الأولى ←</a>';
+      if (r.ep) whoEl.innerHTML = 'حكم في هذا العام: <b>' + r.name + '</b> — <a href="hatshepsut.html">شاهد حلقة حتشبسوت ←</a>';
     });
     li.appendChild(b);
     ul.appendChild(li);
@@ -185,7 +185,7 @@ PERIODS.forEach((p, i) => {
     const a = document.createElement("a");
     a.className = "tl-ep-link";
     a.href = "hatshepsut.html";
-    a.textContent = "الحلقة الأولى من السلسلة: حتشبسوت ←";
+    a.textContent = "شاهد حلقة حتشبسوت من السلسلة ←";
     body.appendChild(a);
   }
   card.appendChild(head);
@@ -209,7 +209,7 @@ function setYear(y, forceName) {
   if (forceName) whoEl.innerHTML = "حكم في هذه الفترة: <b>" + forceName + "</b>";
   else if (rulers.length) {
     whoEl.innerHTML = "حكم في هذا العام: <b>" + rulers.map(r => r.name).join("، ") + "</b>" +
-      (rulers.some(r => r.ep) ? ' — <a href="hatshepsut.html">شاهد الحلقة الأولى ←</a>' : "");
+      (rulers.some(r => r.ep) ? ' — <a href="hatshepsut.html">شاهد حلقة حتشبسوت ←</a>' : "");
   } else whoEl.textContent = "من حكّام هذا العهد: " + p.rulers.slice(0, 4).map(r => r.name).join("، ");
 
   document.querySelectorAll(".tl-seg").forEach(s => s.classList.toggle("is-current", +s.dataset.i === i));
