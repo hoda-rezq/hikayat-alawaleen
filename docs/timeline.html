@@ -186,7 +186,7 @@ function setYear(y, forceName) {
   else if (rulers.length) {
     whoEl.innerHTML = "حكم في هذا العام: <b>" + rulers.map(r => r.name).join("، ") + "</b>" +
       (rulers.some(r => r.ep) ? ' — <a href="hatshepsut.html">شاهد الحلقة الأولى ←</a>' : "");
-  } else whoEl.textContent = "";
+  } else whoEl.textContent = "من حكّام هذا العهد: " + p.rulers.slice(0, 4).map(r => r.name).join("، ");
 
   document.querySelectorAll(".tl-seg").forEach(s => s.classList.toggle("is-current", +s.dataset.i === i));
   document.querySelectorAll(".tl-card").forEach(c => c.classList.toggle("is-current", +c.dataset.i === i));
