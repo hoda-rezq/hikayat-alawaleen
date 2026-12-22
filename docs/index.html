@@ -4,12 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حكايات الأولين — سلسلة قصص من مصر القديمة</title>
-<meta name="description" content="حكايات الأولين: سلسلة حلقات تحكي قصص مصر القديمة بأسلوب سردي مبسّط.">
-<meta property="og:title" content="حكايات الأولين">
-<meta property="og:description" content="سلسلة حلقات تحكي قصص مصر القديمة.">
+<meta name="description" content="حكايات الأولين: سلسلة حلقات تحكي قصص مصر القديمة بأسلوب سردي مبسّط، مع خط زمني تفاعلي للعهود والحكّام.">
+<link rel="canonical" href="https://hoda-rezq.github.io/hikayat-alawaleen/">
+<meta property="og:site_name" content="حكايات الأولين">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حكايات الأولين — قصص من مصر القديمة">
+<meta property="og:description" content="حكايات الأولين: سلسلة حلقات تحكي قصص مصر القديمة بأسلوب سردي مبسّط، مع خط زمني تفاعلي للعهود والحكّام.">
+<meta property="og:url" content="https://hoda-rezq.github.io/hikayat-alawaleen/">
+<meta property="og:image" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
+<meta property="og:image:secure_url" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="حكايات الأولين — سلسلة قصص من مصر القديمة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حكايات الأولين — قصص من مصر القديمة">
+<meta name="twitter:description" content="حكايات الأولين: سلسلة حلقات تحكي قصص مصر القديمة بأسلوب سردي مبسّط، مع خط زمني تفاعلي للعهود والحكّام.">
+<meta name="twitter:image" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
+<meta name="twitter:image:alt" content="حكايات الأولين — سلسلة قصص من مصر القديمة">
+<meta name="theme-color" content="#123433">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="site-header">
@@ -41,9 +61,9 @@
   <div class="wrap">
     <div class="section-head">
       <h2>الحلقات</h2>
-      <span>حلقة واحدة متاحة، والباقي في الطريق</span>
+      <span id="epCount">حلقة واحدة متاحة، والباقي في الطريق</span>
     </div>
-    <div class="grid">
+    <div class="grid" id="epGrid">
       <a class="card" href="hatshepsut.html">
         <div class="thumb">
           <span class="num">الحلقة الأولى</span>
@@ -107,5 +127,35 @@
     <span><a href="#episodes">الحلقات</a> · <a href="hatshepsut.html">الحلقة الأولى</a></span>
   </div>
 </footer>
+
+<script src="episodes.js"></script>
+<script>
+(function () {
+  var data = window.EPISODES; if (!data) return;
+  var ord = ["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة"];
+  var grid = document.getElementById("epGrid");
+  var html = "";
+  data.list.forEach(function (e) {
+    html += '<a class="card" href="' + e.href + '">' +
+      '<div class="thumb"><span class="num">' + e.num + '</span><span class="play">▶</span>' +
+      '<span class="dur">' + e.duration + '</span></div>' +
+      '<div class="body"><h3>' + e.title + '</h3><div class="meta">' + e.subtitle + '</div>' +
+      '<span class="more">شاهد الحلقة ←</span></div></a>';
+  });
+  for (var i = 0; i < (data.upcoming || 0); i++) {
+    var n = ord[data.list.length + i] || (data.list.length + i + 1);
+    html += '<div class="card soon"><div class="thumb"><span class="num">الحلقة ' + n + '</span>' +
+      '<span class="play">…</span></div><div class="body"><h3>قريبًا</h3>' +
+      '<div class="meta">الحلقة القادمة من السلسلة</div>' +
+      '<span class="more" style="color:var(--ink-soft)">تُضاف عند نشرها</span></div></div>';
+  }
+  if (grid) grid.innerHTML = html;
+  var c = document.getElementById("epCount");
+  if (c) {
+    var n = data.list.length;
+    c.textContent = (n === 1 ? "حلقة واحدة متاحة" : (n === 2 ? "حلقتان متاحتان" : n + " حلقات متاحة")) + "، والباقي في الطريق";
+  }
+})();
+</script>
 </body>
 </html>

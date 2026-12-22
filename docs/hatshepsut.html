@@ -5,10 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حتشبسوت — حكايات الأولين</title>
 <meta name="description" content="الحلقة الأولى من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
+<link rel="canonical" href="https://hoda-rezq.github.io/hikayat-alawaleen/hatshepsut.html">
+<meta property="og:site_name" content="حكايات الأولين">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حتشبسوت — الحلقة الأولى من حكايات الأولين">
+<meta property="og:description" content="الحلقة الأولى من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
+<meta property="og:url" content="https://hoda-rezq.github.io/hikayat-alawaleen/hatshepsut.html">
+<meta property="og:image" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
+<meta property="og:image:secure_url" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="حكايات الأولين — سلسلة قصص من مصر القديمة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حتشبسوت — الحلقة الأولى من حكايات الأولين">
+<meta name="twitter:description" content="الحلقة الأولى من حكايات الأولين: حتشبسوت، الملكة التي حكمت مصر فرعونًا.">
+<meta name="twitter:image" content="https://hoda-rezq.github.io/hikayat-alawaleen/og-image.png">
+<meta name="twitter:image:alt" content="حكايات الأولين — سلسلة قصص من مصر القديمة">
+<meta name="theme-color" content="#123433">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
 </head>
-<body>
+<body data-episode="hatshepsut">
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html"><span class="mark"><img src="mark.svg?v=2" alt=""></span> حكايات الأولين</a>
@@ -22,9 +45,9 @@
 
 <div class="episode-hero">
   <div class="wrap">
-    <span class="kicker">الحلقة الأولى</span>
-    <h1>حتشبسوت</h1>
-    <div class="meta">الملكة التي حكمت مصر فرعونًا · مدة الحلقة 5:55</div>
+    <span class="kicker" id="epNum">الحلقة الأولى</span>
+    <h1 id="epTitle">حتشبسوت</h1>
+    <div class="meta" id="epMeta">الملكة التي حكمت مصر فرعونًا · مدة الحلقة 5:55</div>
   </div>
 </div>
 
@@ -73,5 +96,20 @@
     <span><a href="index.html">الصفحة الرئيسية</a></span>
   </div>
 </footer>
+
+<script src="episodes.js"></script>
+<script>
+(function () {
+  var data = window.EPISODES; if (!data) return;
+  var id = document.body.getAttribute("data-episode");
+  var i = -1;
+  data.list.forEach(function (e, k) { if (e.id === id) i = k; });
+  if (i < 0) return;
+  var e = data.list[i];
+  var t = document.getElementById("epTitle"); if (t) t.textContent = e.title;
+  var m = document.getElementById("epMeta"); if (m) m.textContent = e.subtitle + " · مدة الحلقة " + e.duration;
+  var n = document.getElementById("epNum"); if (n) n.textContent = e.num;
+})();
+</script>
 </body>
 </html>
