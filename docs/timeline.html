@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخط الزمني لمصر القديمة — حكايات الأولين</title>
+<meta name="description" content="خط زمني تفاعلي لعهود مصر القديمة وحكامها، من التوحيد الأول إلى نهاية العصر البطلمي.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="timeline.css">
+<link rel="icon" href="mark.svg?v=2" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"><img src="mark.svg?v=2" alt=""></span> حكايات الأولين</a>
+    <nav class="nav">
+      <a href="index.html#episodes">الحلقات</a>
+      <a href="timeline.html">الخط الزمني</a>
+      <a href="index.html#about">عن السلسلة</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="tl-intro">
+    <div class="wrap">
+      <h1>الخط الزمني لمصر القديمة</h1>
+      <p>من توحيد القطرين نحو 3100 ق.م إلى سقوط آخر البطالمة سنة 30 ق.م. اسحب المؤشر، أو اختر عهدًا من الشريط، لتقرأ امتداده الزمني وحكّامه.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="tl-controls">
+      <div class="tl-readout">
+        <span class="tl-year" id="tlYear">—</span>
+        <span class="tl-period-name" id="tlPeriodName">—</span>
+      </div>
+      <div class="tl-who" id="tlWho" aria-live="polite"></div>
+      <input id="tlRange" type="range" min="-3100" max="-30" step="1" value="-1479" aria-label="سنة على الخط الزمني">
+      <div class="tl-ends"><span>3100 ق.م</span><span>30 ق.م</span></div>
+      <div class="tl-buttons">
+        <button class="tl-btn" id="tlPrev" type="button">← العهد الأقدم</button>
+        <button class="tl-btn" id="tlNext" type="button">العهد الأحدث →</button>
+        <button class="tl-btn" id="tlHatshepsut" type="button">اذهب إلى حتشبسوت</button>
+      </div>
+    </div>
+
+    <div class="tl-rail-wrap" id="tlRailWrap">
+      <div class="tl-rail" id="tlRail"></div>
+    </div>
+
+    <div class="tl-cards" id="tlCards"></div>
+  </section>
+
+  <section class="tl-note">
+    <div class="wrap">
+      <h2>عن التواريخ والمصادر</h2>
+      <p>التواريخ هنا تتبع <b>التسلسل الزمني التقليدي</b> (Conventional Chronology) الشائع في المراجع الإنجليزية، وهو تسلسل تقديري: تواريخ الأسر القديمة تختلف بين المراجع بنحو 50 إلى 100 سنة، وتضيق الفروق إلى نحو 10 سنوات في الدولة الحديثة. ولذلك كُتبت كل التواريخ بصيغة «نحو» أو بامتداد تقريبي، وحتشبسوت مذكورة بتسلسل منخفض (Low Chronology) هو 1479–1458 ق.م.</p>
+      <ul>
+        <li>امتدادات العهود، وبداية الدولة القديمة 2686–2181 ق.م، وإعادة التوحيد نحو 2055 ق.م، والدولة الوسطى 2030–1650 ق.م، وشيشنق الأول 945 ق.م، والبطالمة 305–30 ق.م: <span dir="ltr">Wikipedia — History of ancient Egypt</span>.</li>
+        <li>حتشبسوت 1479–1458 ق.م: <span dir="ltr">Wikipedia — Hatshepsut</span>.</li>
+        <li>كليوباترا السابعة 51–30 ق.م: <span dir="ltr">Wikipedia — Cleopatra</span>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© ٢٠٢٦ حكايات الأولين</span>
+    <span><a href="index.html">الصفحة الرئيسية</a> · <a href="hatshepsut.html">الحلقة الأولى</a></span>
+  </div>
+</footer>
+
+<script>
+/* السنوات بأرقام سالبة: 3100- تعني 3100 ق.م */
+const PERIODS = [
+  { name:"العصر العتيق", dyn:"الأسرتان الأولى والثانية", start:-3100, end:-2686,
+    rulers:[ {name:"نارمر (مينا)", note:"توحيد القطرين"}, {name:"خع سخم"} ] },
+  { name:"الدولة القديمة", dyn:"الأسرتان الثالثة–السادسة", start:-2686, end:-2181,
+    rulers:[ {name:"زوسر", start:-2630, end:-2611, note:"الهرم المدرّج"},
+             {name:"خوفو", note:"الهرم الأكبر"},
+             {name:"بيبي الثاني", start:-2278, end:-2184} ] },
+  { name:"عصر الانتقال الأول", dyn:"الأسرتان السابعة–الحادية عشرة", start:-2181, end:-2055,
+    rulers:[ {name:"إنتف الثاني", note:"طيبة"},
+             {name:"منتوحتب الثاني", note:"أعاد التوحيد نحو 2055 ق.م"} ] },
+  { name:"الدولة الوسطى", dyn:"الأسرتان الحادية عشرة والثانية عشرة", start:-2055, end:-1650,
+    rulers:[ {name:"أمنمحات الأول"}, {name:"سنوسرت الثالث", start:-1878, end:-1839},
+             {name:"أمنمحات الثالث", start:-1860, end:-1815} ] },
+  { name:"عصر الانتقال الثاني", dyn:"الأسرتان الرابعة عشرة–السابعة عشرة", start:-1650, end:-1550,
+    rulers:[ {name:"الهكسوس", note:"الأسرة الخامسة عشرة"}, {name:"كامس"}, {name:"أحمس الأول", note:"طرد الهكسوس"} ] },
+  { name:"الدولة الحديثة", dyn:"الأسرتان الثامنة عشرة–العشرون", start:-1550, end:-1069,
+    rulers:[ {name:"أحمس الأول"},
+             {name:"حتشبسوت", start:-1479, end:-1458, ep:true},
+             {name:"تحتمس الثالث", start:-1479, end:-1425},
+             {name:"إخناتون"}, {name:"توت عنخ آمون"},
+             {name:"رمسيس الثاني", start:-1279, end:-1213},
+             {name:"رمسيس الثالث"} ] },
+  { name:"عصر الانتقال الثالث", dyn:"الأسرتان الحادية والعشرون–الخامسة والعشرون", start:-1069, end:-664,
+    rulers:[ {name:"شيشنق الأول", start:-945}, {name:"بياي", note:"كوش"}, {name:"طهارقا"} ] },
+  { name:"العصر المتأخر", dyn:"الأسرتان السادسة والعشرون–الحادية والثلاثون", start:-664, end:-332,
+    rulers:[ {name:"بسماتيك الأول"}, {name:"أحمس الثاني (أمازيس)"}, {name:"نختنبو الثاني"} ] },
+  { name:"العصر المقدوني والبطلمي", dyn:"الإسكندر ثم البطالمة", start:-332, end:-30,
+    rulers:[ {name:"الإسكندر الأكبر", start:-332, end:-323},
+             {name:"بطليموس الأول", start:-305},
+             {name:"كليوباترا السابعة", start:-51, end:-30} ] }
+];
+
+const $ = (id) => document.getElementById(id);
+const fmt = (y) => Math.abs(y) + " ق.م";
+const mid = (p) => Math.round((p.start + p.end) / 2);
+
+const rail = $("tlRail"), cards = $("tlCards"), railWrap = $("tlRailWrap");
+const yearEl = $("tlYear"), nameEl = $("tlPeriodName"), whoEl = $("tlWho"), range = $("tlRange");
+
+PERIODS.forEach((p, i) => {
+  const seg = document.createElement("button");
+  seg.type = "button";
+  seg.className = "tl-seg";
+  seg.style.setProperty("--w", (p.end - p.start));
+  seg.dataset.i = i;
+  seg.innerHTML = "<b>" + p.name + "</b><span>" + fmt(p.start) + "</span>";
+  seg.addEventListener("click", () => { setYear(mid(p)); scrollToCard(i); });
+  rail.appendChild(seg);
+
+  const card = document.createElement("article");
+  card.className = "tl-card";
+  card.dataset.i = i;
+  const head = document.createElement("button");
+  head.type = "button";
+  head.className = "tl-head";
+  head.setAttribute("aria-expanded", "false");
+  head.innerHTML = '<span class="num">' + (i + 1) + '</span><span><h3>' + p.name +
+    '</h3><span class="span">' + fmt(p.start) + ' — ' + fmt(p.end) + '</span></span>' +
+    '<span class="dyn">' + p.dyn + '</span>';
+  head.addEventListener("click", () => {
+    const open = card.classList.toggle("is-open");
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  const body = document.createElement("div");
+  body.className = "tl-body";
+  const ul = document.createElement("ul");
+  ul.className = "tl-rulers";
+  p.rulers.forEach((r, ri) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tl-ruler" + (r.ep ? " ep" : "");
+    b.dataset.pi = i; b.dataset.ri = ri;
+    b.innerHTML = r.name + (r.start ? "<small>" + Math.abs(r.start) + (r.end ? "–" + Math.abs(r.end) : "") + " ق.م</small>" : "");
+    b.addEventListener("click", () => {
+      setYear(r.start ? r.start : mid(p), r.name);
+      if (r.ep) whoEl.innerHTML = 'حكم في هذا العام: <b>' + r.name + '</b> — <a href="hatshepsut.html">شاهد الحلقة الأولى ←</a>';
+    });
+    li.appendChild(b);
+    ul.appendChild(li);
+  });
+  body.appendChild(ul);
+  if (p.rulers.some(r => r.ep)) {
+    const a = document.createElement("a");
+    a.className = "tl-ep-link";
+    a.href = "hatshepsut.html";
+    a.textContent = "الحلقة الأولى من السلسلة: حتشبسوت ←";
+    body.appendChild(a);
+  }
+  card.appendChild(head);
+  card.appendChild(body);
+  cards.appendChild(card);
+});
+
+function currentPeriod(y) {
+  for (let i = 0; i < PERIODS.length; i++) if (y >= PERIODS[i].start && y <= PERIODS[i].end) return i;
+  return y < PERIODS[0].start ? 0 : PERIODS.length - 1;
+}
+
+function setYear(y, forceName) {
+  y = Math.max(+range.min, Math.min(+range.max, Math.round(y)));
+  range.value = y;
+  yearEl.textContent = fmt(y);
+  const i = currentPeriod(y);
+  const p = PERIODS[i];
+  nameEl.textContent = p.name + " · " + p.dyn;
+  const rulers = p.rulers.filter(r => r.start && y >= r.start && y <= (r.end || r.start));
+  if (forceName) whoEl.innerHTML = "حكم في هذه الفترة: <b>" + forceName + "</b>";
+  else if (rulers.length) {
+    whoEl.innerHTML = "حكم في هذا العام: <b>" + rulers.map(r => r.name).join("، ") + "</b>" +
+      (rulers.some(r => r.ep) ? ' — <a href="hatshepsut.html">شاهد الحلقة الأولى ←</a>' : "");
+  } else whoEl.textContent = "";
+
+  document.querySelectorAll(".tl-seg").forEach(s => s.classList.toggle("is-current", +s.dataset.i === i));
+  document.querySelectorAll(".tl-card").forEach(c => c.classList.toggle("is-current", +c.dataset.i === i));
+  const card = cards.querySelector('.tl-card[data-i="' + i + '"]');
+  if (card && !card.classList.contains("is-open")) {
+    card.classList.add("is-open");
+    card.querySelector(".tl-head").setAttribute("aria-expanded", "true");
+  }
+  document.querySelectorAll(".tl-ruler").forEach(b => {
+    const r = PERIODS[+b.dataset.pi].rulers[+b.dataset.ri];
+    b.classList.toggle("is-current", !!r.start && y >= r.start && y <= (r.end || r.start));
+  });
+  const seg = rail.querySelector('.tl-seg[data-i="' + i + '"]');
+  if (seg) {
+    const wrapRect = railWrap.getBoundingClientRect(), segRect = seg.getBoundingClientRect();
+    railWrap.scrollTo({ left: railWrap.scrollLeft + (segRect.left - wrapRect.left) - (railWrap.clientWidth - segRect.width) / 2, behavior: "smooth" });
+  }
+}
+
+function scrollToCard(i) {
+  const card = cards.querySelector('.tl-card[data-i="' + i + '"]');
+  if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+range.addEventListener("input", () => setYear(+range.value));
+$("tlPrev").addEventListener("click", () => { const i = Math.max(0, currentPeriod(+range.value) - 1); setYear(mid(PERIODS[i])); scrollToCard(i); });
+$("tlNext").addEventListener("click", () => { const i = Math.min(PERIODS.length - 1, currentPeriod(+range.value) + 1); setYear(mid(PERIODS[i])); scrollToCard(i); });
+$("tlHatshepsut").addEventListener("click", () => { setYear(-1479); scrollToCard(5); });
+
+setYear(-1479);
+</script>
+</body>
+</html>
