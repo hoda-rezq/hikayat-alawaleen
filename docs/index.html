@@ -51,7 +51,7 @@
     <div class="rule"></div>
     <p>قصص من مصر القديمة، تُروى واحدة واحدة: الملكات والملوك، والمعابد، والرحلات التي صنعت تاريخًا ما زال واقفًا على ضفاف النيل.</p>
     <div class="btn-row">
-      <a class="btn btn-gold" href="hatshepsut.html">شاهد حلقة حتشبسوت</a>
+      <a class="btn btn-gold" href="hatshepsut.html">حلقة حتشبسوت قريبًا</a>
       <a class="btn btn-ghost" href="#about">عن السلسلة</a>
     </div>
   </div>
@@ -61,7 +61,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>الحلقات</h2>
-      <span id="epCount">حلقة واحدة متاحة، والباقي في الطريق</span>
+      <span id="epCount">الحلقة التجريبية لم تُنشر بعد، والباقي في الطريق</span>
     </div>
     <div class="grid" id="epGrid">
       <div class="card soon">
@@ -75,13 +75,12 @@
       <a class="card" href="hatshepsut.html">
         <div class="thumb">
           <span class="num">حلقة تجريبية</span>
-          <span class="play">▶</span>
-          <span class="dur">5:55</span>
+          <span class="play">…</span>
         </div>
         <div class="body">
           <h3>حتشبسوت</h3>
           <div class="meta">الملكة التي حكمت مصر فرعونًا</div>
-          <span class="more">شاهد الحلقة ←</span>
+          <span class="more">قريبًا · اقرأ عن الحلقة ←</span>
         </div>
       </a>
       <div class="card soon">
@@ -112,7 +111,7 @@
       <p>كل حلقة تقف وحدها: تبدأ من حدث، وتحكيه حتى نهايته، ثم تفتح الباب للحلقة التالية.</p>
     </div>
     <div class="stat">
-      <b>١</b><span>حلقة متاحة الآن</span>
+      <b>١</b><span>حلقة تجريبية لم تُنشر بعد</span>
     </div>
   </div>
 </div>
@@ -149,17 +148,22 @@
     if (e.n && e.n > maxN) maxN = e.n;
     var label = e.n ? numText(e.n) : (e.label || "");
     var numTag = label ? '<span class="num">' + label + '</span>' : "";
-    if (e.status === "upcoming" || !e.href) {
-      html += '<div class="card soon"><div class="thumb">' + numTag + '<span class="play">…</span></div>' +
+    var coming = e.status !== "available";
+    var icon = coming ? "…" : "▶";
+    var more = e.status === "available" ? '<span class="more">شاهد الحلقة ←</span>' :
+      (e.href ? '<span class="more">قريبًا · اقرأ عن الحلقة ←</span>' :
+        '<span class="more" style="color:var(--ink-soft)">قريبًا</span>');
+    if (!e.href) {
+      html += '<div class="card soon"><div class="thumb">' + numTag + '<span class="play">' + icon + '</span></div>' +
         '<div class="body"><h3>' + e.title + '</h3><div class="meta">' + e.subtitle + '</div>' +
-        '<span class="more" style="color:var(--ink-soft)">قريبًا</span></div></div>';
+        more + '</div></div>';
       return;
     }
     html += '<a class="card" href="' + e.href + '">' +
-      '<div class="thumb">' + numTag + '<span class="play">▶</span>' +
-      (e.duration ? '<span class="dur">' + e.duration + '</span>' : '') + '</div>' +
+      '<div class="thumb">' + numTag + '<span class="play">' + icon + '</span>' +
+      (e.status === "available" && e.duration ? '<span class="dur">' + e.duration + '</span>' : '') + '</div>' +
       '<div class="body"><h3>' + e.title + '</h3><div class="meta">' + e.subtitle + '</div>' +
-      '<span class="more">شاهد الحلقة ←</span></div></a>';
+      more + '</div></a>';
   });
   for (var i = 0; i < (data.upcoming || 0); i++) {
     html += '<div class="card soon"><div class="thumb"><span class="num">' + numText(maxN + 1 + i) + '</span>' +
@@ -171,9 +175,12 @@
   var c = document.getElementById("epCount");
   if (c) {
     var avail = data.list.filter(function (e) { return e.status === "available" && e.href; }).length;
-    var head = avail === 0 ? "الحلقات في الطريق" :
-      (avail === 1 ? "حلقة واحدة متاحة" : (avail === 2 ? "حلقتان متاحتان" : avail + " حلقات متاحة"));
-    c.textContent = avail > 0 ? head + "، والباقي في الطريق" : head;
+    if (avail > 0) {
+      var head = avail === 1 ? "حلقة واحدة متاحة" : (avail === 2 ? "حلقتان متاحتان" : avail + " حلقات متاحة");
+      c.textContent = head + "، والباقي في الطريق";
+    } else {
+      c.textContent = "الحلقة التجريبية لم تُنشر بعد، والباقي في الطريق";
+    }
   }
 })();
 </script>

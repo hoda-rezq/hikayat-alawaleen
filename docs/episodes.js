@@ -5,7 +5,8 @@
    الترقيم:
    - n هو رقم الحلقة في السلسلة. أول رقم في السلسلة هو 1.
    - الحلقة التي n لها null تبقى خارج الترقيم، ويُكتب مكان الرقم النص الموجود في label.
-   - status: "available" (تُشاهد الآن، ولها صفحة) أو "upcoming" (قريبًا، ولا صفحة لها بعد). */
+   - status: "available" (فيديو قابل للتشغيل ومختبر) أو "coming" (الصفحة موجودة والفيديو لم يُنشر بعد)
+     أو "upcoming" (لا صفحة لها بعد). لا يُكتب «شاهد» إلا عندما يكون status هو "available". */
 window.EPISODES = {
   series: { name: "حكايات الأولين", tagline: "قصص من مصر القديمة" },
   upcoming: 2,           /* عدد بطاقات «قريبًا» الفارغة بعد آخر رقم في السلسلة */
@@ -29,7 +30,7 @@ window.EPISODES = {
       subtitle: "الملكة التي حكمت مصر فرعونًا",
       duration: "5:55",
       href: "hatshepsut.html",
-      status: "available",
+      status: "coming",      /* الصفحة مفتوحة، والفيديو لم يصل بعد */
       video: null,         /* مسار الملف بعد إضافته، مثل media/hatshepsut.mp4 */
       poster: null
     }
